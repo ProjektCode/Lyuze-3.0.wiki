@@ -1,33 +1,58 @@
-# Lyuze 3.0
+# Lyuze 3.0 Discord bot
 
 Lyuze 3.0 is a self-hosted C# Discord bot built with Discord.NET, the .NET Generic Host, dependency injection, and MongoDB.
 
-Each installation owns its own configuration and database. Player profiles and XP are keyed by Discord user ID, and the bot does not use DMs for notifications.
+The project is intended for personal or small-server use. Each installation owns its own bot configuration and database. Player profiles and XP are keyed by Discord user ID, and the bot does not use DMs for notifications.
 
-## Start here
+## Current features
+
+- Administration and moderation commands.
+- User profiles and message/slash-command leveling.
+- Reaction roles.
+- Anime quotes and image-source lookup.
+- Profile backgrounds and about-me information.
+- MongoDB persistence.
+- Generic Host and dependency injection.
+
+## Documentation
 
 - [Setup](Setup)
 - [Configuration](Configuration)
 - [Commands](Commands)
 - [Moderation](Moderation)
-
-## Project documentation
-
+- [Anime and image search](Anime-and-image-search)
 - [Architecture](Architecture)
 - [Development](Development)
 - [Specification](Specification)
 - [Roadmap](Roadmap)
-- [Anime and image search](Anime-and-image-search)
+
+Internal implementation tracking is maintained separately from public deployment documentation.
+
+## Prerequisites
+
+- .NET 8 SDK or newer.
+- Git.
+- A Discord application and bot token.
+- A MongoDB instance.
 
 ## Quick start
 
-Clone the repository, configure the private runtime settings, then build and run:
+Clone the repository and enter its root directory:
 
 ```bash
 git clone https://github.com/ProjektCode/Lyuze-3.0.git
 cd Lyuze-3.0
+```
+
+Create or run the settings template, configure the private runtime values described in [Configuration](Configuration), then build and run:
+
+```bash
 dotnet build "Lyuze 3.0.sln"
 dotnet run --project "Lyuze 3.0.csproj"
 ```
 
-Never commit or share the runtime `settings.json` file. See [Configuration](Configuration) for the expected settings structure.
+Never commit the runtime `settings.json` file or paste its contents into issues, pull requests, public documentation, or chat.
+
+## Contributing
+
+Read [Development](Development) before changing code. Keep Discord.NET event wiring under `Core/Infrastructure/DiscordNet/Handlers`, keep feature rules in feature services, and run the build before reporting a change as complete.
